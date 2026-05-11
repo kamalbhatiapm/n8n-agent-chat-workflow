@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LegalGraph — Contract Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top navigation bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="8" fill="#2563EB"/>
+          <path d="M7 9h14M7 14h9M7 19h12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="topbar-name">LegalGraph</span>
+      </div>
+      <div class="topbar-sep"></div>
+      <span class="topbar-context">Contract Review</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-badge">Beta</span>
+      <div class="topbar-avatar">JS</div>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- ── LEFT: Document Viewer ── -->
+    <section class="panel doc-panel">
+
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <svg class="panel-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4 5h6M4 7.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="panel-title">Document</span>
+        </div>
+        <label class="upload-btn" for="file-input">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M6.5 1v8M3.5 3.5L6.5 1 9.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1 10v1.5A1.5 1.5 0 0 0 2.5 13h8A1.5 1.5 0 0 0 12 11.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          Upload PDF
+        </label>
+        <input type="file" id="file-input" accept=".pdf" hidden />
+      </div>
+
+      <!-- Empty state -->
+      <div class="doc-viewer" id="doc-viewer">
+        <div class="doc-empty" id="doc-empty">
+          <div class="doc-empty-card">
+            <div class="doc-empty-illustration">
+              <svg width="52" height="62" viewBox="0 0 52 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="2" width="36" height="46" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+                <path d="M32 2v11h8" fill="#DBEAFE" stroke="#BFDBFE" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M11 20h22M11 26h22M11 32h14" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="39" cy="49" r="12" fill="#2563EB"/>
+                <path d="M39 44v5.5M39 53v.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="doc-empty-title">No contract uploaded</h3>
+            <p class="doc-empty-sub">Upload a PDF contract to start reviewing it with AI</p>
+            <label class="upload-btn-primary" for="file-input">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1v9M4 4L7 1l3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M1 11v1A1 1 0 0 0 2 13h10a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              Choose a PDF
+            </label>
+            <p class="doc-empty-formats">Supports PDF up to 50 MB</p>
+          </div>
+        </div>
+
+        <!-- Loaded state -->
+        <div class="doc-loaded hidden" id="doc-loaded">
+          <div class="doc-toolbar" id="doc-toolbar">
+            <div class="doc-file-info">
+              <div class="doc-file-icon">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <rect x="1" y="1" width="12" height="12" rx="2.5" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+                  <path d="M4 5.5h6M4 7.5h4" stroke="#2563EB" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="doc-filename" id="doc-filename">document.pdf</span>
+              <span class="doc-filesize" id="doc-filesize"></span>
+            </div>
+            <span class="doc-loaded-badge">
+              <span class="doc-loaded-dot"></span>
+              Loaded
+            </span>
+          </div>
+          <iframe id="pdf-frame" class="pdf-frame" title="Contract PDF"></iframe>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Column divider -->
+    <div class="col-divider"></div>
+
+    <!-- ── RIGHT: Chat Panel ── -->
+    <section class="panel chat-panel">
+
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <div class="ai-indicator">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="6" fill="#2563EB"/>
+              <path d="M4.5 7.5l2 2 3-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="panel-title">AI Review Assistant</span>
+        </div>
+        <div class="status-pill" id="status-pill">
+          <span class="status-dot" id="status-dot"></span>
+          <span class="status-label" id="status-label">No document</span>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+
+        <!-- Welcome message -->
+        <div class="message assistant">
+          <div class="msg-avatar ai">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M7 2C4.24 2 2 4.24 2 7s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm.5 7.5h-1v-4h1v4zm0-5.5h-1V3h1v1z" fill="white"/>
+            </svg>
+          </div>
+          <div class="msg-body">
+            <div class="msg-meta">
+              <span class="msg-sender">LegalGraph AI</span>
+              <span class="msg-time" data-time="now"></span>
+            </div>
+            <div class="message-bubble">
+              Upload a contract on the left and I'll help you review it. I can identify key clauses, flag risks, explain legal language, or answer specific questions.
+            </div>
+            <div class="suggestions" id="suggestions">
+              <button class="suggestion-chip" data-q="What are the key obligations in this contract?">Key obligations</button>
+              <button class="suggestion-chip" data-q="Are there any unusual or risky clauses?">Flag risks</button>
+              <button class="suggestion-chip" data-q="Summarise the payment and pricing terms.">Payment terms</button>
+              <button class="suggestion-chip" data-q="What does the termination clause say?">Termination</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="chat-composer">
+        <div class="composer-field">
+          <textarea
+            id="chat-input"
+            class="chat-input"
+            placeholder="Ask a question about the contract…"
+            rows="1"
+            disabled
+          ></textarea>
+          <button class="send-btn" id="send-btn" disabled aria-label="Send">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="composer-footer">
+          <span class="composer-hint" id="composer-hint">Upload a contract to unlock the assistant</span>
+          <span class="composer-shortcut">↵ Send · ⇧↵ New line</span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
